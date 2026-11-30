@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparkleHome — House Cleaning Packages Built Your Way</title>
+<meta name="description" content="Cleaning packages priced by rooms or square metres. Choose your cleaning tools, detergents, air fresheners and number of cleaners. Transparent pricing, instant booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --brand:#0d9488;
+  --brand-dark:#0f766e;
+  --brand-deep:#134e4a;
+  --brand-light:#ccfbf1;
+  --accent:#f59e0b;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --radius:20px;
+  --radius-sm:12px;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+  --shadow-lg:0 24px 60px rgba(15,23,42,.14);
+  --max:1180px;
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,video{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.18;letter-spacing:-.02em}
+p{margin:0 0 1rem}
+ul{margin:0;padding:0;list-style:none}
+
+.container{width:min(100% - 2.5rem, var(--max));margin-inline:auto}
+.section{padding:clamp(3.5rem,7vw,6rem) 0}
+.hidden{display:none !important}
+.req{color:#dc2626;font-weight:700}
+
+/* ============================================================
+   3. BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.85rem 1.5rem;border-radius:999px;border:1px solid transparent;
+  font-weight:700;font-size:.95rem;transition:transform .22s, background .22s, box-shadow .22s, color .22s;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 26px rgba(13,148,136,.35)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+.btn-outline{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn-outline:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px)}
+.btn-sm{padding:.55rem 1.15rem;font-size:.85rem}
+.btn-block{width:100%}
+
+/* ============================================================
+   4. HEADER / NAV
+   ============================================================ */
+.header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  position:relative;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;height:72px;
+}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;letter-spacing:-.03em}
+.logo-mark{
+  width:36px;height:36px;display:grid;place-items:center;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),#22d3ee);color:#fff;font-size:1.05rem;
+  box-shadow:0 6px 16px rgba(13,148,136,.35);
+}
+.nav{display:flex;align-items:center;gap:1.6rem;font-weight:600;font-size:.93rem}
+.nav a:not(.btn){color:var(--muted);transition:color .2s;position:relative}
+.nav a:not(.btn):hover{color:var(--brand-dark)}
+.nav a:not(.btn)::after{
+  content:'';position:absolute;left:0;bottom:-6px;height:2px;width:0;
+  background:var(--brand);transition:width .25s;border-radius:2px;
+}
+.nav a:not(.btn):hover::after{width:100%}
+
+.header-actions{display:flex;align-items:center;gap:.75rem}
+
+/* Language switcher */
+.lang-switch{
+  display:inline-flex;background:#f1f5f9;border:1px solid var(--line);
+  border-radius:999px;padding:3px;gap:2px;
+}
+.lang-btn{
+  padding:.32rem .7rem;border-radius:999px;font-size:.78rem;
+  font-weight:800;letter-spacing:.04em;color:var(--muted);transition:.2s;
+}
+.lang-btn:hover{color:var(--brand-dark)}
+.lang-btn.active{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(13,148,136,.3)}
+
+.burger{display:none;flex-direction:column;gap:5px;padding:.5rem;border-radius:10px}
+.burger span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ============================================================
+   5. HERO (UPDATED WITH SLIDESHOW)
+   ============================================================ */
+.hero{
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  min-height:88vh;padding:clamp(5rem,10vw,8rem) 0 clamp(3.5rem,7vw,5rem);
+  background:#0f766e; /* Fallback color */
+  color:#fff;
+}
+
+/* Slideshow Container */
+.hero-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Individual Slides */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+/* The active slide gets 50% opacity as requested */
+.hero-slide.active {
+  opacity: 0.5;
+}
+
+/* Dark overlay to keep text readable */
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(120deg,rgba(4,47,44,.8),rgba(4,47,44,.4) 55%,rgba(4,47,44,.8));
+}
+
+.hero-inner{position:relative;z-index:2;max-width:800px;margin-inline:auto;text-align:center}
+.pill{
+  display:inline-block;padding:.4rem 1rem;border-radius:999px;font-size:.8rem;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  margin-bottom:1.4rem;
+}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.9rem);font-weight:800;margin-bottom:1rem}
+.hero h1 .hl{
+  background:linear-gradient(90deg,#5eead4,#a7f3d0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{font-size:clamp(1rem,2vw,1.15rem);color:#d7f5f0;max-width:640px;margin:0 auto 2rem}
+.hero-cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.hero-stats{
+  display:flex;gap:clamp(1.5rem,5vw,3.5rem);justify-content:center;flex-wrap:wrap;
+  padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.18);
+}
+.hero-stats li{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.hero-stats strong{font-size:1.45rem;font-weight:800;color:#5eead4}
+.hero-stats span{font-size:.82rem;color:#bfe9e2;letter-spacing:.02em}
+
+/* ============================================================
+   6. SECTION HEADINGS
+   ============================================================ */
+.section-head{max-width:660px;margin:0 auto clamp(2rem,4vw,3rem);text-align:center}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brand);margin-bottom:.6rem;
+}
+.section-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800}
+.section-head p{color:var(--muted);font-size:1.02rem;margin:0}
+
+/* ============================================================
+   7. MEDIA / IMAGE CARDS
+   ============================================================ */
+.media{
+  position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:linear-gradient(135deg,#5eead4,#0d9488 60%,#134e4a);
+}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.media-tag{
+  position:absolute;left:.9rem;top:.9rem;z-index:2;
+  padding:.3rem .8rem;border-radius:999px;font-size:.75rem;font-weight:700;
+  background:rgba(255,255,255,.94);color:var(--brand-dark);backdrop-filter:blur(4px);
+}
+
+/* ============================================================
+   8. PACKAGE CARDS
+   ============================================================ */
+.cards{
+  display:grid;gap:1.5rem;
+  grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
+  align-items:stretch;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .3s, box-shadow .3s, border-color .3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#cbd5e1}
+.card:hover .media img{transform:scale(1.07)}
+.card-body{padding:1.4rem;display:flex;flex-direction:column;flex:1;gap:.35rem}
+.card-body h3{font-size:1.15rem;margin-bottom:.15rem}
+.price{
+  font-size:clamp(1.4rem,2.4vw,1.75rem);font-weight:800;letter-spacing:-.03em;
+  margin:0;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem;
+}
+.price span{
+  font-size:.85rem;font-weight:800;color:var(--brand);letter-spacing:.04em;
+}
+.price small{font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.feat{display:grid;gap:.45rem;margin:.85rem 0 1.25rem;font-size:.9rem;color:var(--muted)}
+.feat li{display:flex;align-items:center;gap:.55rem}
+.feat li::before{
+  content:'✓';flex:0 0 18px;height:18px;display:grid;place-items:center;
+  border-radius:50%;background:var(--brand-light);color:var(--brand-dark);
+  font-size:.7rem;font-weight:900;
+}
+.card-body .btn{margin-top:auto}
+
+/* Featured card */
+.card.featured{border-color:var(--brand);box-shadow:0 18px 45px rgba(13,148,136,.18);position:relative}
+.featured-badge{
+  position:absolute;top:0;right:0;z-index:3;
+  background:var(--accent);color:#3b2100;font-size:.72rem;font-weight:800;
+  padding:.35rem .85rem;border-bottom-left-radius:12px;letter-spacing:.03em;
+}
+
+/* ============================================================
+   9. BUILDER (CONFIGURATOR)
+   ============================================================ */
+.builder{background:linear-gradient(180deg,#ffffff,#f1f5f9)}
+.builder-grid{
+  display:grid;gap:1.6rem;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  align-items:start;
+}
+.builder-controls{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.3rem,3vw,2rem);box-shadow:var(--shadow);
+}
+
+/* Segmented control */
+.segmented{
+  display:inline-flex;padding:.28rem;border-radius:999px;
+  background:#f1f5f9;border:1px solid var(--line);margin-bottom:1.6rem;
+}
+.seg{
+  padding:.55rem 1.2rem;border-radius:999px;font-size:.88rem;font-weight:700;
+  color:var(--muted);transition:.25s;
+}
+.seg.active{background:#fff;color:var(--brand-dark);box-shadow:0 3px 10px rgba(15,23,42,.1)}
+
+.field-label{display:block;font-weight:700;font-size:.95rem;margin-bottom:.8rem}
+.field-label strong{color:var(--brand-dark)}
+
+/* Chips */
+.chip-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.7rem}
+.chip{
+  padding:.55rem 1.05rem;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.87rem;font-weight:700;color:var(--muted);background:#fff;transition:.22s;
+}
+.chip:hover{border-color:#99f6e4;color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(13,148,136,.3)}
+
+/* Range slider */
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;
+  background:linear-gradient(90deg,var(--brand) 0%,var(--brand) 40%,#e2e8f0 40%,#e2e8f0 100%);
+  outline:none;margin:.4rem 0 .5rem;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:#fff;border:4px solid var(--brand);cursor:grab;
+  box-shadow:0 4px 12px rgba(13,148,136,.4);
+}
+input[type=range]::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;background:#fff;
+  border:4px solid var(--brand);cursor:grab;box-shadow:0 4px 12px rgba(13,148,136,.4);
+}
+.range-scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:1.5rem}
+
+/* Steppers */
+.steppers{display:grid;gap:.85rem}
+.stepper{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.9rem 1.05rem;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:#fbfdfd;transition:border-color .22s, background .22s;
+}
+.stepper:hover{border-color:#99f6e4;background:#f0fdfa}
+.stepper-info{display:flex;align-items:center;gap:.85rem;min-width:0}
+.stepper-icon{
+  flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:12px;
+  background:var(--brand-light);font-size:1.25rem;
+}
+.stepper-info h4{margin:0;font-size:.95rem;font-weight:700}
+.stepper-info p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.35}
+.counter{display:flex;align-items:center;gap:.15rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.2rem}
+.counter button{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.15rem;font-weight:700;color:var(--brand-dark);transition:.2s;
+}
+.counter button:hover:not(:disabled){background:var(--brand-light)}
+.counter button:disabled{opacity:.3;cursor:not-allowed}
+.counter output{min-width:34px;text-align:center;font-weight:800;font-size:.95rem}
+
+/* Summary panel */
+.summary{
+  position:sticky;top:96px;
+  background:linear-gradient(160deg,#0f766e,#134e4a);
+  color:#fff;border-radius:var(--radius);padding:clamp(1.4rem,3vw,2rem);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.summary::before{
+  content:'';position:absolute;right:-70px;top:-70px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(94,234,212,.35),transparent 70%);border-radius:50%;
+}
+.summary h3{position:relative;font-size:1.1rem;margin-bottom:1.1rem;letter-spacing:-.01em}
+.sum-lines{position:relative;display:grid;gap:.6rem;font-size:.9rem;margin-bottom:1.1rem}
+.sum-line{display:flex;justify-content:space-between;gap:1rem;color:#c9f2ec}
+.sum-line b{color:#fff;font-weight:700;white-space:nowrap}
+.sum-total{
+  position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;
+  padding-top:1.1rem;border-top:1px dashed rgba(255,255,255,.3);margin-bottom:.3rem;
+}
+.sum-total span{font-size:.9rem;color:#c9f2ec;font-weight:600}
+.sum-total strong{
+  font-size:clamp(1.45rem,4vw,1.9rem);font-weight:800;letter-spacing:-.03em;
+  text-align:right;line-height:1.1;
+}
+.sum-meta{
+  position:relative;display:flex;gap:.6rem;flex-wrap:wrap;
+  font-size:.8rem;color:#a7e8df;margin-bottom:1.3rem;font-weight:600;
+}
+.sum-meta em{
+  font-style:normal;background:rgba(255,255,255,.13);padding:.28rem .7rem;border-radius:999px;
+}
+.summary .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.summary .btn-primary:hover{background:#f0fdfa}
+
+/* ============================================================
+   10. VIDEO ADS
+   ============================================================ */
+.video-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.video-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .3s, box-shadow .3s;
+}
+.video-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.ad-video{
+  width:100%;aspect-ratio:9/13;object-fit:cover;background:linear-gradient(160deg,#0d9488,#134e4a);
+  display:block;
+}
+.video-body{padding:1.1rem 1.3rem 1.3rem}
+.video-body h3{font-size:1.02rem;margin-bottom:.25rem}
+.video-body p{font-size:.86rem;color:var(--muted);margin:0}
+.video-badge{
+  display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--brand-dark);background:var(--brand-light);padding:.22rem .65rem;border-radius:999px;margin-bottom:.55rem;
+}
+
+/* ============================================================
+   11. GALLERY
+   ============================================================ */
+.gallery-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.gallery-grid .media{border-radius:var(--radius-sm);aspect-ratio:1/1}
+.gallery-grid .media:nth-child(1),
+.gallery-grid .media:nth-child(6){grid-column:span 2;aspect-ratio:2/1}
+
+/* ============================================================
+   12. TESTIMONIALS
+   ============================================================ */
+.quotes{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.quote{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.9rem;
+}
+.stars{color:var(--accent);letter-spacing:.12em;font-size:.95rem}
+.quote p{margin:0;font-size:.95rem;color:#334155}
+.quote footer{display:flex;align-items:center;gap:.75rem;margin-top:auto}
+.avatar{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#22d3ee);color:#fff;font-weight:800;font-size:.95rem;
+}
+.quote footer strong{display:block;font-size:.9rem}
+.quote footer small{color:var(--muted);font-size:.78rem}
+
+/* ============================================================
+   13. BOOKING FORM
+   ============================================================ */
+.book{background:linear-gradient(180deg,#f1f5f9,#ffffff)}
+.book-grid{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.form-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.4rem,3vw,2.2rem);box-shadow:var(--shadow);
+}
+.form-row{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.field label{font-size:.83rem;font-weight:700;color:#334155}
+.field input,.field select,.field textarea{
+  font:inherit;font-size:.92rem;padding:.75rem .95rem;border-radius:var(--radius-sm);
+  border:1.5px solid var(--line);background:#fbfdfd;color:var(--ink);
+  transition:border-color .2s, box-shadow .2s;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(13,148,136,.13);background:#fff;
+}
+.field textarea{resize:vertical;min-height:92px}
+.form-msg{
+  display:none;margin-top:1rem;padding:.9rem 1.1rem;border-radius:var(--radius-sm);
+  background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:.9rem;font-weight:600;
+}
+.form-msg.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+.plan-preview{
+  background:var(--brand-light);border:1px dashed #5eead4;border-radius:var(--radius-sm);
+  padding:.85rem 1rem;font-size:.86rem;color:var(--brand-deep);font-weight:600;margin-bottom:1.2rem;
+}
+.plan-preview b{color:var(--brand-dark)}
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+.footer{background:#0f172a;color:#cbd5e1;padding:clamp(2.5rem,5vw,4rem) 0 2rem;font-size:.9rem}
+.footer-grid{display:grid;gap:2rem;grid-template-columns:1.6fr 1fr 1fr 1fr;margin-bottom:2.5rem}
+.footer h4{color:#fff;font-size:.95rem;margin-bottom:.9rem}
+.footer ul{display:grid;gap:.55rem}
+.footer a{color:#94a3b8;transition:color .2s}
+.footer a:hover{color:#5eead4}
+.footer .logo{color:#fff;margin-bottom:.9rem}
+.footer p{color:#94a3b8;max-width:280px;margin:0}
+.footer-bottom{
+  border-top:1px solid #1e293b;padding-top:1.5rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  color:#64748b;font-size:.82rem;
+}
+
+/* ============================================================
+   15. REVEAL ANIMATION
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease, transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   16. RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .builder-grid,.book-grid{grid-template-columns:1fr}
+  .summary{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  .burger{display:flex}
+  .nav{
+    position:absolute;top:calc(100% + 1px);left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.7rem 1.25rem 1.2rem;
+    box-shadow:0 24px 40px rgba(15,23,42,.12);
+    display:none;
+  }
+  .nav.open{display:flex;animation:pop .25s ease}
+  .nav a:not(.btn){padding:.7rem .2rem;border-bottom:1px solid #f1f5f9}
+  .nav a:not(.btn)::after{display:none}
+  .nav .btn{margin-top:.8rem}
+  .hero{min-height:auto}
+  .gallery-grid .media:nth-child(1),
+  .gallery-grid .media:nth-child(6){grid-column:span 1;aspect-ratio:1/1}
+}
+@media (max-width:640px){
+  .container{width:min(100% - 1.8rem, var(--max))}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:1.4rem}
+  .hero-stats li{flex:1 1 90px}
+  .stepper{flex-direction:column;align-items:flex-start;gap:.8rem}
+  .counter{align-self:flex-end}
+  .footer-grid{grid-template-columns:1fr}
+  .segmented{width:100%}
+  .seg{flex:1;text-align:center;padding:.55rem .5rem}
+  .lang-btn{padding:.28rem .55rem;font-size:.72rem}
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">✦</span> SparkleHome
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#packages" data-i18n="nav.packages">Packages</a>
+      <a href="#builder" data-i18n="nav.builder">Build your clean</a>
+      <a href="#videos" data-i18n="nav.videos">Watch</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#book" class="btn btn-primary btn-sm" data-i18n="nav.book">Book now</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" data-i18n-aria="lang.aria" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" data-lang="sw" aria-pressed="false">SW</button>
+      </div>
+      <button class="burger" id="burger" data-i18n-aria="nav.aria" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================
+       HERO WITH AUTO-SLIDESHOW
+       ============================================================ -->
+  <section class="hero">
+    <!-- 4 Images Slideshow -->
+    <div class="hero-slideshow">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1920&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1920&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1920&q=80');"></div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-inner">
+      <span class="pill" data-i18n="hero.pill">Eco-friendly · Insured · Same-day</span>
+      <h1 data-i18n-html="hero.title">A spotless home,<br><span class="hl">priced your way</span></h1>
+      <p class="hero-sub" data-i18n="hero.sub">
+        Pick a package by rooms or square metres — then fine-tune the cleaning tools,
+        detergents, air fresheners and the number of cleaners. Live pricing, no surprises.
+      </p>
+      <div class="hero-cta">
+        <a href="#builder" class="btn btn-primary" data-i18n="hero.cta.primary">Build my clean</a>
+        <a href="#packages" class="btn btn-ghost" data-i18n="hero.cta.secondary">See packages</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>4.9★</strong><span data-i18n="hero.stat1">2,300+ reviews</span></li>
+        <li><strong>24h</strong><span data-i18n="hero.stat2">Booking window</span></li>
+        <li><strong>100%</strong><span data-i18n="hero.stat3">Insured cleaners</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PACKAGES BY SIZE
+       ============================================================ -->
+  <section class="section" id="packages">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow" data-i18n="packages.eyebrow">Packages by size</span>
+        <h2 data-i18n="packages.title">Pick the range that fits your home</h2>
+        <p data-i18n="packages.sub">Every package includes supplies and a vetted team. Prices scale with your floor area and room count — customise any card below.</p>
+      </header>
+
+      <div class="cards">
+
+        <!-- Card 1 -->
+        <article class="card reveal">
+          <div class="media">
+            <span class="media-tag" data-i18n="pkg.tag.45">Up to 45 m²</span>
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=60"
+                 alt="Cleaning a small studio apartment" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="pkg.name.studio">Studio / 1 Room</h3>
+            <p class="price"><span>Tsh</span> 70,500<small data-i18n="pkg.price.unit"> / visit</small></p>
+            <ul class="feat">
+              <li data-i18n="feat.tools.1">1 cleaning tool kit</li>
+              <li data-i18n="feat.det.2">2 eco detergents</li>
+              <li data-i18n="feat.fresh.1">1 air freshener</li>
+              <li data-i18n="feat.worker.1.t115">1 cleaner · ~1h 15m</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-choose-rooms="1" data-i18n="pkg.customise">Customise</button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card reveal">
+          <div class="media">
+            <span class="media-tag" data-i18n="pkg.tag.75">Up to 75 m²</span>
+            <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=60"
+                 alt="Cleaning a two bedroom home" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="pkg.name.2">2 Rooms</h3>
+            <p class="price"><span>Tsh</span> 103,500<small data-i18n="pkg.price.unit"> / visit</small></p>
+            <ul class="feat">
+              <li data-i18n="feat.tools.2">2 cleaning tool kits</li>
+              <li data-i18n="feat.det.2">2 eco detergents</li>
+              <li data-i18n="feat.fresh.1">1 air freshener</li>
+              <li data-i18n="feat.worker.1.t145">1 cleaner · ~1h 45m</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-choose-rooms="2" data-i18n="pkg.customise">Customise</button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card reveal">
+          <div class="media">
+            <span class="media-tag" data-i18n="pkg.tag.105">Up to 105 m²</span>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60"
+                 alt="Bright three bedroom living room" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="pkg.name.3">3 Rooms</h3>
+            <p class="price"><span>Tsh</span> 136,500<small data-i18n="pkg.price.unit"> / visit</small></p>
+            <ul class="feat">
+              <li data-i18n="feat.tools.2">2 cleaning tool kits</li>
+              <li data-i18n="feat.det.3">3 eco detergents</li>
+              <li data-i18n="feat.fresh.2">2 air fresheners</li>
+              <li data-i18n="feat.worker.2.t110">2 cleaners · ~1h 10m</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-choose-rooms="3" data-i18n="pkg.customise">Customise</button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card reveal">
+          <div class="media">
+            <span class="media-tag" data-i18n="pkg.tag.140">Up to 140 m²</span>
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=60"
+                 alt="Spacious four bedroom house" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="pkg.name.4">4 Rooms</h3>
+            <p class="price"><span>Tsh</span> 169,500<small data-i18n="pkg.price.unit"> / visit</small></p>
+            <ul class="feat">
+              <li data-i18n="feat.tools.3">3 cleaning tool kits</li>
+              <li data-i18n="feat.det.4">4 eco detergents</li>
+              <li data-i18n="feat.fresh.2">2 air fresheners</li>
+              <li data-i18n="feat.worker.2.t140">2 cleaners · ~1h 40m</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-choose-rooms="4" data-i18n="pkg.customise">Customise</button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card featured reveal">
+          <span class="featured-badge" data-i18n="pkg.featured">Most booked</span>
+          <div class="media">
+            <span class="media-tag" data-i18n="pkg.tag.250">Up to 250 m²</span>
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=60"
+                 alt="Large villa interior" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="card-body">
+            <h3 data-i18n="pkg.name.5">5+ Rooms / Villa</h3>
+            <p class="price"><span>Tsh</span> 217,500<small data-i18n="pkg.price.unit"> / visit</small></p>
+            <ul class="feat">
+              <li data-i18n="feat.tools.4">4 cleaning tool kits</li>
+              <li data-i18n="feat.det.5">5 eco detergents</li>
+              <li data-i18n="feat.fresh.3">3 air fresheners</li>
+              <li data-i18n="feat.worker.3.t125">3 cleaners · ~1h 25m</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-choose-rooms="5" data-i18n="pkg.customise">Customise</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BUILDER / CONFIGURATOR
+       ============================================================ -->
+  <section class="section builder" id="builder">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow" data-i18n="builder.eyebrow">Build your clean</span>
+        <h2 data-i18n="builder.title">Design your exact package</h2>
+        <p data-i18n="builder.sub">Choose the size of your home, then decide how many tool kits, detergents, air fresheners and cleaners you want. The price updates instantly.</p>
+      </header>
+
+      <div class="builder-grid">
+
+        <!-- ---------- Controls ---------- -->
+        <div class="builder-controls reveal">
+
+          <!-- Mode switch -->
+          <div class="segmented" role="tablist" data-i18n-aria="builder.mode.aria" aria-label="Pricing method">
+            <button class="seg active" data-mode="rooms" role="tab" aria-selected="true" data-i18n="builder.mode.rooms">By rooms</button>
+            <button class="seg" data-mode="area" role="tab" aria-selected="false" data-i18n="builder.mode.area">By area (m²)</button>
+          </div>
+
+          <!-- Rooms panel -->
+          <div class="panel" id="panel-rooms">
+            <span class="field-label" data-i18n="builder.rooms.q">How many rooms need cleaning?</span>
+            <div class="chip-row" id="roomChips" role="group" data-i18n-aria="builder.rooms.q" aria-label="Number of rooms">
+              <button class="chip active" data-rooms="1" data-i18n="builder.rooms.studio">Studio / 1</button>
+              <button class="chip" data-rooms="2" data-i18n="builder.rooms.n2">2 rooms</button>
+              <button class="chip" data-rooms="3" data-i18n="builder.rooms.n3">3 rooms</button>
+              <button class="chip" data-rooms="4" data-i18n="builder.rooms.n4">4 rooms</button>
+              <button class="chip" data-rooms="5" data-i18n="builder.rooms.n5">5+ rooms</button>
+            </div>
+          </div>
+
+          <!-- Area panel -->
+          <div class="panel hidden" id="panel-area">
+            <label class="field-label" for="sqm">
+              <span data-i18n="builder.area.label">Floor area:</span>
+              <strong><span id="sqmVal">80</span> m²</strong>
+            </label>
+            <input type="range" id="sqm" min="30" max="250" step="5" value="80"
+                   aria-describedby="sqmScale">
+            <div class="range-scale" id="sqmScale"><span>30 m²</span><span>250 m²</span></div>
+          </div>
+
+          <!-- Steppers -->
+          <div class="steppers">
+
+            <div class="stepper">
+              <div class="stepper-info">
+                <span class="stepper-icon" aria-hidden="true">🧰</span>
+                <div>
+                  <h4 data-i18n="builder.stepper.tools.title">Cleaning tool kits</h4>
+                  <p data-i18n="builder.stepper.tools.hint" data-price-key="toolKit">Mop, vacuum, brushes, microfibre cloths · Tsh 12,000 each</p>
+                </div>
+              </div>
+              <div class="counter">
+                <button data-act="dec" data-key="tools" aria-label="Fewer tool kits">−</button>
+                <output id="val-tools">2</output>
+                <button data-act="inc" data-key="tools" aria-label="More tool kits">+</button>
+              </div>
+            </div>
+
+            <div class="stepper">
+              <div class="stepper-info">
+                <span class="stepper-icon" aria-hidden="true">🧴</span>
+                <div>
+                  <h4 data-i18n="builder.stepper.det.title">Detergents</h4>
+                  <p data-i18n="builder.stepper.det.hint" data-price-key="detergent">Eco-certified surface, glass &amp; floor cleaners · Tsh 9,000 each</p>
+                </div>
+              </div>
+              <div class="counter">
+                <button data-act="dec" data-key="detergent" aria-label="Fewer detergents">−</button>
+                <output id="val-detergent">2</output>
+                <button data-act="inc" data-key="detergent" aria-label="More detergents">+</button>
+              </div>
+            </div>
+
+            <div class="stepper">
+              <div class="stepper-info">
+                <span class="stepper-icon" aria-hidden="true">🌿</span>
+                <div>
+                  <h4 data-i18n="builder.stepper.fresh.title">Air fresheners</h4>
+                  <p data-i18n="builder.stepper.fresh.hint" data-price-key="freshener">Long-lasting natural room fragrances · Tsh 7,500 each</p>
+                </div>
+              </div>
+              <div class="counter">
+                <button data-act="dec" data-key="freshener" aria-label="Fewer air fresheners">−</button>
+                <output id="val-freshener">1</output>
+                <button data-act="inc" data-key="freshener" aria-label="More air fresheners">+</button>
+              </div>
+            </div>
+
+            <div class="stepper">
+              <div class="stepper-info">
+                <span class="stepper-icon" aria-hidden="true">👥</span>
+                <div>
+                  <h4 data-i18n="builder.stepper.worker.title">Cleaners</h4>
+                  <p data-i18n="builder.stepper.worker.hint" data-price-key="extraWorker">Each extra cleaner adds Tsh 48,000 and cuts the time by ~45%</p>
+                </div>
+              </div>
+              <div class="counter">
+                <button data-act="dec" data-key="workers" aria-label="Fewer cleaners">−</button>
+                <output id="val-workers">2</output>
+                <button data-act="inc" data-key="workers" aria-label="More cleaners">+</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ---------- Live summary ---------- -->
+        <aside class="summary reveal" aria-live="polite">
+          <h3 data-i18n="builder.summary.title">Your package</h3>
+
+          <div class="sum-lines">
+            <div class="sum-line"><span id="lineBaseLabel">Base — 2 rooms</span><b id="lineBase">Tsh 103,500</b></div>
+            <div class="sum-line"><span id="lineToolsLabel">Tool kits × 2</span><b id="lineTools">Tsh 24,000</b></div>
+            <div class="sum-line"><span id="lineDetLabel">Detergents × 2</span><b id="lineDet">Tsh 18,000</b></div>
+            <div class="sum-line"><span id="lineFreshLabel">Air fresheners × 1</span><b id="lineFresh">Tsh 7,500</b></div>
+            <div class="sum-line"><span id="lineWorkerLabel">Extra cleaners × 1</span><b id="lineWorker">Tsh 48,000</b></div>
+          </div>
+
+          <div class="sum-total">
+            <span data-i18n="builder.summary.total">Total</span>
+            <strong id="sumTotal">Tsh 201,000</strong>
+          </div>
+
+          <div class="sum-meta">
+            <em id="metaArea">≈ 56 m²</em>
+            <em id="metaTime">≈ 1h 20m</em>
+            <em id="metaTeam">2 cleaners</em>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="bookPlan" data-i18n="builder.summary.book">Book this package</button>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VIDEO ADS  (replace src paths with your own short clips)
+       ============================================================ -->
+  <section class="section" id="videos">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow" data-i18n="videos.eyebrow">Watch us work</span>
+        <h2 data-i18n="videos.title">See the SparkleHome difference</h2>
+        <p data-i18n="videos.sub">Short clips from real jobs — the tools we bring, the products we use and the finish you get.</p>
+      </header>
+
+      <div class="video-grid">
+
+        <article class="video-card reveal">
+          <video class="ad-video" controls muted playsinline preload="metadata">
+            <source src="D:\House_Cleaning_Company\www.sparklehome.co.tz\videos\kitchen_deep_clean1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-body">
+            <span class="video-badge" data-i18n="video.1.badge">60 sec</span>
+            <h3 data-i18n="video.1.title">The full kitchen deep clean</h3>
+            <p data-i18n="video.1.desc">Degreasing, polishing and sanitising — start to finish.</p>
+          </div>
+        </article>
+
+        <article class="video-card reveal">
+          <video class="ad-video" controls muted playsinline preload="metadata">
+            <source src="D:\House_Cleaning_Company\www.sparklehome.co.tz\videos\detergents.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-body">
+            <span class="video-badge" data-i18n="video.2.badge">45 sec</span>
+            <h3 data-i18n="video.2.title">Meet our eco product line</h3>
+            <p data-i18n="video.2.desc">Plant-based detergents and natural air fresheners we use in every visit.</p>
+          </div>
+        </article>
+
+        <article class="video-card reveal">
+          <video class="ad-video" controls muted playsinline preload="metadata">
+            <source src="D:\House_Cleaning_Company\www.sparklehome.co.tz\videos\fastest_cleaners.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-body">
+            <span class="video-badge" data-i18n="video.3.badge">30 sec</span>
+            <h3 data-i18n="video.3.title">Two cleaners, twice the speed</h3>
+            <p data-i18n="video.3.desc">How adding a second cleaner cuts your cleaning time nearly in half.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY
+       ============================================================ -->
+  <section class="section" id="gallery" style="background:#fff">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow" data-i18n="gallery.eyebrow">Before &amp; after</span>
+        <h2 data-i18n="gallery.title">Real homes, real results</h2>
+      </header>
+
+      <div class="gallery-grid reveal">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=60"
+               alt="Sparkling clean kitchen" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=60"
+               alt="Fresh bathroom" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=60"
+               alt="Cleaning products lined up" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=700&q=60"
+               alt="Tidy living room" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=60"
+               alt="Professional cleaner at work" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=60"
+               alt="Bright spotless interior" loading="lazy" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow" data-i18n="reviews.eyebrow">Reviews</span>
+        <h2 data-i18n="reviews.title">Trusted by 2,300+ households</h2>
+      </header>
+
+      <div class="quotes">
+        <article class="quote reveal">
+          <div class="stars" data-i18n-aria="reviews.stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-i18n="review.1.text">“I booked 3 rooms with two cleaners and it was done in just over an hour. The air freshener they left in the hallway still smells amazing a week later.”</p>
+          <footer>
+            <span class="avatar">AM</span>
+            <div><strong data-i18n="review.1.name">Amara M.</strong><small data-i18n="review.1.meta">3-room apartment</small></div>
+          </footer>
+        </article>
+
+        <article class="quote reveal">
+          <div class="stars" data-i18n-aria="reviews.stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-i18n="review.2.text">“Pricing by square metres was exactly what I needed — no vague quotes. I added an extra tool kit for the garage and it cost me Tsh 12,000.”</p>
+          <footer>
+            <span class="avatar">DK</span>
+            <div><strong data-i18n="review.2.name">Daniel K.</strong><small data-i18n="review.2.meta">4-room house</small></div>
+          </footer>
+        </article>
+
+        <article class="quote reveal">
+          <div class="stars" data-i18n-aria="reviews.stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-i18n="review.3.text">“Three cleaners on a villa felt like a luxury but it was surprisingly affordable. The team was punctual, insured and genuinely lovely.”</p>
+          <footer>
+            <span class="avatar">SR</span>
+            <div><strong data-i18n="review.3.name">Sofia R.</strong><small data-i18n="review.3.meta">Villa, 210 m²</small></div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BOOKING
+       ============================================================ -->
+  <section class="section book" id="book">
+    <div class="container">
+      <header class="section-head reveal">
+        <span class="eyebrow" data-i18n="book.eyebrow">Book now</span>
+        <h2 data-i18n="book.title">Lock in your cleaning slot</h2>
+        <p data-i18n="book.sub">Tell us when and where — we'll confirm within 30 minutes.</p>
+      </header>
+
+      <div class="book-grid">
+
+        <div class="form-card reveal">
+          <div class="plan-preview">
+            <span data-i18n="book.plan">Selected plan:</span> <b id="previewText">2 rooms · 2 tool kits · 2 detergents · 1 air freshener · 2 cleaners — Tsh 201,000</b>
+          </div>
+
+          <form id="bookingForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name"><span data-i18n="form.name">Full name</span> <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="phone"><span data-i18n="form.phone">Phone</span> <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+255 700 000 000" required autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="email" data-i18n="form.email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@email.com" autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="address"><span data-i18n="form.address">Address</span> <span class="req">*</span></label>
+                <input type="text" id="address" name="address" placeholder="12 Palm Street, Apt 4B" required autocomplete="street-address">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="date"><span data-i18n="form.date">Preferred date</span> <span class="req">*</span></label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="time"><span data-i18n="form.time">Time slot</span> <span class="req">*</span></label>
+                <select id="time" name="time" required>
+                  <option value="" data-i18n="form.time.choose">Choose a slot…</option>
+                  <option>08:00 – 10:00</option>
+                  <option>10:00 – 12:00</option>
+                  <option>12:00 – 14:00</option>
+                  <option>14:00 – 16:00</option>
+                  <option>16:00 – 18:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes" data-i18n="form.notes">Anything we should know?</label>
+              <textarea id="notes" name="notes" data-i18n-placeholder="form.notes.placeholder" placeholder="Pets at home, parking instructions, focus areas…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="form.submit">Confirm booking</button>
+            <div class="form-msg" id="formMsg" role="status"></div>
+          </form>
+        </div>
+
+        <div class="reveal">
+          <div class="summary" style="position:static">
+            <h3 data-i18n="why.title">Why book with us</h3>
+            <div class="sum-lines" style="gap:.85rem">
+              <div class="sum-line"><span data-i18n="why.1">✅ Background-checked, insured cleaners</span></div>
+              <div class="sum-line"><span data-i18n="why.2">🌿 Eco-certified detergents &amp; fresheners</span></div>
+              <div class="sum-line"><span data-i18n="why.3">🧰 Professional tools brought to you</span></div>
+              <div class="sum-line"><span data-i18n="why.4">⏱️ Flexible teams — 1 to 4 cleaners</span></div>
+              <div class="sum-line"><span data-i18n="why.5">💳 Free cancellation up to 12h before</span></div>
+            </div>
+            <div class="sum-total">
+              <span data-i18n="why.total">Your total</span>
+              <strong id="sumTotal2">Tsh 201,000</strong>
+            </div>
+            <div class="sum-meta">
+              <em id="metaTime2">≈ 1h 20m</em>
+              <em id="metaTeam2">2 cleaners</em>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark">✦</span> SparkleHome</a>
+        <p data-i18n="footer.about">Transparent, flexible house cleaning priced by the size of your home and the exact supplies you want.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.services">Services</h4>
+        <ul>
+          <li><a href="#packages" data-i18n="footer.svc.standard">Standard clean</a></li>
+          <li><a href="#packages" data-i18n="footer.svc.deep">Deep clean</a></li>
+          <li><a href="#packages" data-i18n="footer.svc.moveout">Move-out clean</a></li>
+          <li><a href="#packages" data-i18n="footer.svc.villa">Villa &amp; office</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.company">Company</h4>
+        <ul>
+          <li><a href="#videos" data-i18n="footer.company.work">Our work</a></li>
+          <li><a href="#gallery" data-i18n="footer.company.gallery">Gallery</a></li>
+          <li><a href="#book" data-i18n="footer.company.book">Book a clean</a></li>
+          <li><a href="#top" data-i18n="footer.company.careers">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contact">Contact</h4>
+        <ul>
+          <li><a href="tel:+255700000000">+255 700 000 000</a></li>
+          <li><a href="mailto:hello@sparklehome.co.tz">hello@sparklehome.co.tz</a></li>
+          <li data-i18n="footer.contact.hours">Mon–Sat · 07:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> SparkleHome. <span data-i18n="footer.copyright">All rights reserved.</span></span>
+      <span data-i18n="footer.legal">Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG — prices are in Tanzanian Shillings (Tsh)
+   ============================================================ */
+const PRICING = {
+  baseFee:      37500,
+  perRoom:      33000,
+  perSqm:       930,
+  toolKit:      12000,
+  detergent:     9000,
+  freshener:     7500,
+  extraWorker:  48000,
+  sqmPerRoom:      28,
+  minsPerSqm:     2.6
+};
+
+const LIMITS = {
+  tools:     [1, 6],
+  detergent: [0, 6],
+  freshener: [0, 6],
+  workers:   [1, 4]
+};
+
+/* ============================================================
+   TRANSLATIONS
+   ============================================================ */
+const translations = {
+  en: {
+    "nav.packages": "Packages",
+    "nav.builder": "Build your clean",
+    "nav.videos": "Watch",
+    "nav.gallery": "Gallery",
+    "nav.book": "Book now",
+    "nav.aria": "Toggle navigation",
+    "lang.aria": "Language",
+
+    "hero.pill": "Eco-friendly · Insured · Same-day",
+    "hero.title": "A spotless home,<br><span class=\"hl\">priced your way</span>",
+    "hero.sub": "Pick a package by rooms or square metres — then fine-tune the cleaning tools, detergents, air fresheners and the number of cleaners. Live pricing, no surprises.",
+    "hero.cta.primary": "Build my clean",
+    "hero.cta.secondary": "See packages",
+    "hero.stat1": "2,300+ reviews",
+    "hero.stat2": "Booking window",
+    "hero.stat3": "Insured cleaners",
+
+    "packages.eyebrow": "Packages by size",
+    "packages.title": "Pick the range that fits your home",
+    "packages.sub": "Every package includes supplies and a vetted team. Prices scale with your floor area and room count — customise any card below.",
+    "pkg.tag.45": "Up to 45 m²",
+    "pkg.tag.75": "Up to 75 m²",
+    "pkg.tag.105": "Up to 105 m²",
+    "pkg.tag.140": "Up to 140 m²",
+    "pkg.tag.250": "Up to 250 m²",
+    "pkg.name.studio": "Studio / 1 Room",
+    "pkg.name.2": "2 Rooms",
+    "pkg.name.3": "3 Rooms",
+    "pkg.name.4": "4 Rooms",
+    "pkg.name.5": "5+ Rooms / Villa",
+    "pkg.price.unit": " / visit",
+    "pkg.customise": "Customise",
+    "pkg.featured": "Most booked",
+
+    "feat.tools.1": "1 cleaning tool kit",
+    "feat.tools.2": "2 cleaning tool kits",
+    "feat.tools.3": "3 cleaning tool kits",
+    "feat.tools.4": "4 cleaning tool kits",
+    "feat.det.2": "2 eco detergents",
+    "feat.det.3": "3 eco detergents",
+    "feat.det.4": "4 eco detergents",
+    "feat.det.5": "5 eco detergents",
+    "feat.fresh.1": "1 air freshener",
+    "feat.fresh.2": "2 air fresheners",
+    "feat.fresh.3": "3 air fresheners",
+    "feat.worker.1.t115": "1 cleaner · ~1h 15m",
+    "feat.worker.1.t145": "1 cleaner · ~1h 45m",
+    "feat.worker.2.t110": "2 cleaners · ~1h 10m",
+    "feat.worker.2.t140": "2 cleaners · ~1h 40m",
+    "feat.worker.3.t125": "3 cleaners · ~1h 25m",
+
+    "builder.eyebrow": "Build your clean",
+    "builder.title": "Design your exact package",
+    "builder.sub": "Choose the size of your home, then decide how many tool kits, detergents, air fresheners and cleaners you want. The price updates instantly.",
+    "builder.mode.aria": "Pricing method",
+    "builder.mode.rooms": "By rooms",
+    "builder.mode.area": "By area (m²)",
+    "builder.rooms.q": "How many rooms need cleaning?",
+    "builder.rooms.studio": "Studio / 1",
+    "builder.rooms.n2": "2 rooms",
+    "builder.rooms.n3": "3 rooms",
+    "builder.rooms.n4": "4 rooms",
+    "builder.rooms.n5": "5+ rooms",
+    "builder.area.label": "Floor area:",
+    "builder.stepper.tools.title": "Cleaning tool kits",
+    "builder.stepper.tools.hint": "Mop, vacuum, brushes, microfibre cloths · Tsh {price} each",
+    "builder.stepper.det.title": "Detergents",
+    "builder.stepper.det.hint": "Eco-certified surface, glass & floor cleaners · Tsh {price} each",
+    "builder.stepper.fresh.title": "Air fresheners",
+    "builder.stepper.fresh.hint": "Long-lasting natural room fragrances · Tsh {price} each",
+    "builder.stepper.worker.title": "Cleaners",
+    "builder.stepper.worker.hint": "Each extra cleaner adds Tsh {price} and cuts the time by ~45%",
+    "builder.summary.title": "Your package",
+    "builder.summary.base": "Base — {size}",
+    "builder.summary.tools": "Tool kits × {n}",
+    "builder.summary.det": "Detergents × {n}",
+    "builder.summary.fresh": "Air fresheners × {n}",
+    "builder.summary.worker": "Extra cleaners × {n}",
+    "builder.summary.worker.zero": "Extra cleaners",
+    "builder.summary.total": "Total",
+    "builder.summary.book": "Book this package",
+
+    "videos.eyebrow": "Watch us work",
+    "videos.title": "See the SparkleHome difference",
+    "videos.sub": "Short clips from real jobs — the tools we bring, the products we use and the finish you get.",
+    "video.1.badge": "60 sec",
+    "video.1.title": "The full kitchen deep clean",
+    "video.1.desc": "Degreasing, polishing and sanitising — start to finish.",
+    "video.2.badge": "45 sec",
+    "video.2.title": "Meet our eco product line",
+    "video.2.desc": "Plant-based detergents and natural air fresheners we use in every visit.",
+    "video.3.badge": "30 sec",
+    "video.3.title": "Two cleaners, twice the speed",
+    "video.3.desc": "How adding a second cleaner cuts your cleaning time nearly in half.",
+
+    "gallery.eyebrow": "Before & after",
+    "gallery.title": "Real homes, real results",
+
+    "reviews.eyebrow": "Reviews",
+    "reviews.title": "Trusted by 2,300+ households",
+    "reviews.stars": "5 out of 5 stars",
+    "review.1.text": "“I booked 3 rooms with two cleaners and it was done in just over an hour. The air freshener they left in the hallway still smells amazing a week later.”",
+    "review.1.name": "Amara M.",
+    "review.1.meta": "3-room apartment",
+    "review.2.text": "“Pricing by square metres was exactly what I needed — no vague quotes. I added an extra tool kit for the garage and it cost me Tsh 12,000.”",
+    "review.2.name": "Daniel K.",
+    "review.2.meta": "4-room house",
+    "review.3.text": "“Three cleaners on a villa felt like a luxury but it was surprisingly affordable. The team was punctual, insured and genuinely lovely.”",
+    "review.3.name": "Sofia R.",
+    "review.3.meta": "Villa, 210 m²",
+
+    "book.eyebrow": "Book now",
+    "book.title": "Lock in your cleaning slot",
+    "book.sub": "Tell us when and where — we'll confirm within 30 minutes.",
+    "book.plan": "Selected plan:",
+    "form.name": "Full name",
+    "form.phone": "Phone",
+    "form.email": "Email",
+    "form.address": "Address",
+    "form.date": "Preferred date",
+    "form.time": "Time slot",
+    "form.time.choose": "Choose a slot…",
+    "form.notes": "Anything we should know?",
+    "form.notes.placeholder": "Pets at home, parking instructions, focus areas…",
+    "form.submit": "Confirm booking",
+    "form.success": "🎉 Thank you, <strong>{name}</strong>! Your booking request for <strong>{total}</strong> (≈ {duration} with {team}) has been received. We'll confirm by phone within 30 minutes.",
+
+    "why.title": "Why book with us",
+    "why.1": "✅ Background-checked, insured cleaners",
+    "why.2": "🌿 Eco-certified detergents & fresheners",
+    "why.3": "🧰 Professional tools brought to you",
+    "why.4": "⏱️ Flexible teams — 1 to 4 cleaners",
+    "why.5": "💳 Free cancellation up to 12h before",
+    "why.total": "Your total",
+
+    "footer.about": "Transparent, flexible house cleaning priced by the size of your home and the exact supplies you want.",
+    "footer.services": "Services",
+    "footer.svc.standard": "Standard clean",
+    "footer.svc.deep": "Deep clean",
+    "footer.svc.moveout": "Move-out clean",
+    "footer.svc.villa": "Villa & office",
+    "footer.company": "Company",
+    "footer.company.work": "Our work",
+    "footer.company.gallery": "Gallery",
+    "footer.company.book": "Book a clean",
+    "footer.company.careers": "Careers",
+    "footer.contact": "Contact",
+    "footer.contact.hours": "Mon–Sat · 07:00–19:00",
+    "footer.copyright": "All rights reserved.",
+    "footer.legal": "Privacy · Terms · Cookies"
+  },
+
+  sw: {
+    "nav.packages": "Vifurushi",
+    "nav.builder": "Panga usafishaji",
+    "nav.videos": "Tazama",
+    "nav.gallery": "Picha",
+    "nav.book": "Weka nafasi",
+    "nav.aria": "Badilisha urambazaji",
+    "lang.aria": "Lugha",
+
+    "hero.pill": "Rafiki wa mazingira · Bima · Siku hiyo hiyo",
+    "hero.title": "Nyumba safi kabisa,<br><span class=\"hl\">kwa bei yako mwenyewe</span>",
+    "hero.sub": "Chagua kifurushi kwa vyumba au mita za mraba — kisha rekebisha zana za kusafisha, sabuni, vinukushi hewa na idadi ya wasafishaji. Bei ya papo hapo, hakuna mshangao.",
+    "hero.cta.primary": "Panga usafishaji wangu",
+    "hero.cta.secondary": "Tazama vifurushi",
+    "hero.stat1": "maoni 2,300+",
+    "hero.stat2": "Muda wa kuweka nafasi",
+    "hero.stat3": "Wasafishaji wenye bima",
+
+    "packages.eyebrow": "Vifurushi kwa ukubwa",
+    "packages.title": "Chagua kipimo kinachofaa nyumba yako",
+    "packages.sub": "Kila kifurushi kinajumuisha vifaa na timu iliyothibitishwa. Bei zinabadilika kulingana na eneo la sakafu na idadi ya vyumba — binafsisha kadi yoyote hapa chini.",
+    "pkg.tag.45": "Hadi 45 m²",
+    "pkg.tag.75": "Hadi 75 m²",
+    "pkg.tag.105": "Hadi 105 m²",
+    "pkg.tag.140": "Hadi 140 m²",
+    "pkg.tag.250": "Hadi 250 m²",
+    "pkg.name.studio": "Studio / Chumba 1",
+    "pkg.name.2": "Vyumba 2",
+    "pkg.name.3": "Vyumba 3",
+    "pkg.name.4": "Vyumba 4",
+    "pkg.name.5": "Vyumba 5+ / Villa",
+    "pkg.price.unit": " / ziara",
+    "pkg.customise": "Binafsisha",
+    "pkg.featured": "Inayoombwa zaidi",
+
+    "feat.tools.1": "Seti 1 ya zana za kusafisha",
+    "feat.tools.2": "Seti 2 za zana za kusafisha",
+    "feat.tools.3": "Seti 3 za zana za kusafisha",
+    "feat.tools.4": "Seti 4 za zana za kusafisha",
+    "feat.det.2": "Sabuni 2 za kiikolojia",
+    "feat.det.3": "Sabuni 3 za kiikolojia",
+    "feat.det.4": "Sabuni 4 za kiikolojia",
+    "feat.det.5": "Sabuni 5 za kiikolojia",
+    "feat.fresh.1": "Kinukushi 1 cha hewa",
+    "feat.fresh.2": "Vinukushi 2 vya hewa",
+    "feat.fresh.3": "Vinukushi 3 vya hewa",
+    "feat.worker.1.t115": "Msafishaji 1 · ~saa 1 dak 15",
+    "feat.worker.1.t145": "Msafishaji 1 · ~saa 1 dak 45",
+    "feat.worker.2.t110": "Wasafishaji 2 · ~saa 1 dak 10",
+    "feat.worker.2.t140": "Wasafishaji 2 · ~saa 1 dak 40",
+    "feat.worker.3.t125": "Wasafishaji 3 · ~saa 1 dak 25",
+
+    "builder.eyebrow": "Panga usafishaji wako",
+    "builder.title": "Buni kifurushi chako kamili",
+    "builder.sub": "Chagua ukubwa wa nyumba yako, kisha amua ni seti ngapi za zana, sabuni, vinukushi hewa na wasafishaji unaotaka. Bei inabadilika papo hapo.",
+    "builder.mode.aria": "Njia ya bei",
+    "builder.mode.rooms": "Kwa vyumba",
+    "builder.mode.area": "Kwa eneo (m²)",
+    "builder.rooms.q": "Vyumba vingapi vinahitaji kusafishwa?",
+    "builder.rooms.studio": "Studio / 1",
+    "builder.rooms.n2": "Vyumba 2",
+    "builder.rooms.n3": "Vyumba 3",
+    "builder.rooms.n4": "Vyumba 4",
+    "builder.rooms.n5": "Vyumba 5+",
+    "builder.area.label": "Eneo la sakafu:",
+    "builder.stepper.tools.title": "Seti za zana za kusafisha",
+    "builder.stepper.tools.hint": "Mopu, kifyonza, brashi, vitambaa vya microfiber · Tsh {price} kila moja",
+    "builder.stepper.det.title": "Sabuni",
+    "builder.stepper.det.hint": "Sabuni za uso, kioo na sakafu zilizothibitishwa kiikolojia · Tsh {price} kila moja",
+    "builder.stepper.fresh.title": "Vinukushi hewa",
+    "builder.stepper.fresh.hint": "Manukato ya asili ya muda mrefu ya chumba · Tsh {price} kila moja",
+    "builder.stepper.worker.title": "Wasafishaji",
+    "builder.stepper.worker.hint": "Kila msafishaji wa ziada anaongeza Tsh {price} na hupunguza muda kwa ~45%",
+    "builder.summary.title": "Kifurushi chako",
+    "builder.summary.base": "Msingi — {size}",
+    "builder.summary.tools": "Seti za zana × {n}",
+    "builder.summary.det": "Sabuni × {n}",
+    "builder.summary.fresh": "Vinukushi hewa × {n}",
+    "builder.summary.worker": "Wasafishaji wa ziada × {n}",
+    "builder.summary.worker.zero": "Wasafishaji wa ziada",
+    "builder.summary.total": "Jumla",
+    "builder.summary.book": "Weka nafasi ya kifurushi hiki",
+
+    "videos.eyebrow": "Tazama tunavyofanya kazi",
+    "videos.title": "Ona tofauti ya SparkleHome",
+    "videos.sub": "Vipande vifupi kutoka kazi halisi — zana tunazoleta, bidhaa tunazotumia na umaliziaji unaopata.",
+    "video.1.badge": "sekunde 60",
+    "video.1.title": "Usafishaji kamili wa jikoni",
+    "video.1.desc": "Kuondoa mafuta, kung'arisha na kusafisha — mwanzo hadi mwisho.",
+    "video.2.badge": "sekunde 45",
+    "video.2.title": "Kutana na bidhaa zetu za kiikolojia",
+    "video.2.desc": "Sabuni za mimea na vinukushi hewa vya asili tunavyotumia katika kila ziara.",
+    "video.3.badge": "sekunde 30",
+    "video.3.title": "Wasafishaji wawili, mara mbili kasi",
+    "video.3.desc": "Jinsi kuongeza msafishaji wa pili kunapunguza muda wako wa kusafisha karibu nusu.",
+
+    "gallery.eyebrow": "Kabla na baada",
+    "gallery.title": "Nyumba halisi, matokeo halisi",
+
+    "reviews.eyebrow": "Maoni",
+    "reviews.title": "Inaaminiwa na kaya 2,300+",
+    "reviews.stars": "5 kati ya 5 nyota",
+    "review.1.text": "“Niliweka nafasi ya vyumba 3 na wasafishaji wawili na ilikamilika kwa zaidi ya saa moja tu. Kinukushi hewa walichoacha barazani bado kinanukia vizuri wiki moja baadaye.”",
+    "review.1.name": "Amara M.",
+    "review.1.meta": "Apartment ya vyumba 3",
+    "review.2.text": "“Bei kwa mita za mraba ilikuwa hasa nilichohitaji — hakuna nukuu zisizo wazi. Niliongeza seti ya zana ya ziada kwa gereji na ilinigharimu Tsh 12,000.”",
+    "review.2.name": "Daniel K.",
+    "review.2.meta": "Nyumba ya vyumba 4",
+    "review.3.text": "“Wasafishaji watatu kwenye villa ilionekana kama anasa lakini ilikuwa nafuu kwa kushangaza. Timu ilifika kwa wakati, ilikuwa na bima na ilikuwa ya kupendeza kweli.”",
+    "review.3.name": "Sofia R.",
+    "review.3.meta": "Villa, 210 m²",
+
+    "book.eyebrow": "Weka nafasi sasa",
+    "book.title": "Hakikisha nafasi yako ya usafishaji",
+    "book.sub": "Tuambie lini na wapi — tutathibitisha ndani ya dakika 30.",
+    "book.plan": "Mpango uliochaguliwa:",
+    "form.name": "Jina kamili",
+    "form.phone": "Simu",
+    "form.email": "Barua pepe",
+    "form.address": "Anwani",
+    "form.date": "Tarehe unayopendelea",
+    "form.time": "Muda",
+    "form.time.choose": "Chagua muda…",
+    "form.notes": "Kitu chochote tunachopaswa kujua?",
+    "form.notes.placeholder": "Wanyama nyumbani, maelekezo ya maegesho, maeneo ya kuzingatia…",
+    "form.submit": "Thibitisha nafasi",
+    "form.success": "🎉 Asante, <strong>{name}</strong>! Ombi lako la nafasi kwa <strong>{total}</strong> (≈ {duration} na {team}) limepokelewa. Tutathibitisha kwa simu ndani ya dakika 30.",
+
+    "why.title": "Kwa nini uweke nafasi nasi",
+    "why.1": "✅ Wasafishaji waliothibitishwa na bima",
+    "why.2": "🌿 Sabuni na vinukushi vilivyothibitishwa kiikolojia",
+    "why.3": "🧰 Zana za kitaalamu zinazoletwa kwako",
+    "why.4": "⏱️ Timu zinazobadilika — wasafishaji 1 hadi 4",
+    "why.5": "💳 Kughairi bure hadi saa 12 kabla",
+    "why.total": "Jumla yako",
+
+    "footer.about": "Usafishaji wa nyumba wa uwazi na kubadilika kwa bei kulingana na ukubwa wa nyumba yako na vifaa kamili unavyotaka.",
+    "footer.services": "Huduma",
+    "footer.svc.standard": "Usafishaji wa kawaida",
+    "footer.svc.deep": "Usafishaji wa kina",
+    "footer.svc.moveout": "Usafishaji wa kuondoka",
+    "footer.svc.villa": "Villa na ofisi",
+    "footer.company": "Kampuni",
+    "footer.company.work": "Kazi zetu",
+    "footer.company.gallery": "Picha",
+    "footer.company.book": "Weka nafasi ya usafi",
+    "footer.company.careers": "Ajira",
+    "footer.contact": "Mawasiliano",
+    "footer.contact.hours": "Jumatatu–Jumamosi · 07:00–19:00",
+    "footer.copyright": "Haki zote zimehifadhiwa.",
+    "footer.legal": "Faragha · Masharti · Vidakuzi"
+  }
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const savedLang = (() => {
+  try { return localStorage.getItem('sparklehome-lang'); } catch (e) { return null; }
+})();
+
+const state = {
+  lang: savedLang === 'sw' ? 'sw' : 'en',
+  mode: 'rooms',
+  rooms: 2,
+  sqm: 80,
+  tools: 2,
+  detergent: 2,
+  freshener: 1,
+  workers: 2
+};
+
+const $  = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+/* ============================================================
+   HERO SLIDESHOW
+   ============================================================ */
+function initHeroSlideshow() {
+  const slides = $$('.hero-slide');
+  if (!slides.length) return;
+  
+  let currentSlide = 0;
+  
+  setInterval(() => {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }, 5000); // Changes image every 5 seconds
+}
+
+/* ============================================================
+   I18N HELPERS
+   ============================================================ */
+function t(key) {
+  const dict = translations[state.lang] || translations.en;
+  return dict[key] !== undefined ? dict[key] : (translations.en[key] || key);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function formatRooms(n) {
+  if (state.lang === 'sw') {
+    if (n === 1) return 'chumba 1';
+    if (n === 5) return 'vyumba 5+';
+    return `vyumba ${n}`;
+  }
+  if (n === 1) return '1 room';
+  if (n === 5) return '5+ rooms';
+  return `${n} rooms`;
+}
+
+function formatTeam(n) {
+  if (state.lang === 'sw') return n === 1 ? 'msafishaji 1' : `wasafishaji ${n}`;
+  return n === 1 ? '1 cleaner' : `${n} cleaners`;
+}
+
+function fmtDuration(mins) {
+  const h = Math.floor(mins / 60);
+  const m = Math.round(mins % 60);
+  if (state.lang === 'sw') {
+    if (h === 0) return `dak ${m}`;
+    if (m === 0) return `saa ${h}`;
+    return `saa ${h} dak ${m}`;
+  }
+  if (h === 0) return `${m} min`;
+  if (m === 0) return `${h}h`;
+  return `${h}h ${m}m`;
+}
+
+const money = n => 'Tsh ' + Math.round(n).toLocaleString('en-US');
+
+function formatTools(n) {
+  if (state.lang === 'sw') return n === 1 ? 'seti 1 ya zana' : `seti ${n} za zana`;
+  return n === 1 ? '1 tool kit' : `${n} tool kits`;
+}
+function formatDet(n) {
+  if (state.lang === 'sw') return n === 1 ? 'sabuni 1' : `sabuni ${n}`;
+  return n === 1 ? '1 detergent' : `${n} detergents`;
+}
+function formatFresh(n) {
+  if (state.lang === 'sw') return n === 1 ? 'kinukushi 1 cha hewa' : `vinukushi ${n} vya hewa`;
+  return n === 1 ? '1 air freshener' : `${n} air fresheners`;
+}
+
+/* ============================================================
+   APPLY TRANSLATIONS TO STATIC DOM
+   ============================================================ */
+function applyTranslations() {
+  $$('[data-i18n]').forEach(el => {
+    let str = t(el.dataset.i18n);
+    if (el.dataset.priceKey) {
+      str = str.replace(/\{price\}/g, PRICING[el.dataset.priceKey].toLocaleString('en-US'));
+    }
+    el.textContent = str;
+  });
+
+  $$('[data-i18n-html]').forEach(el => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+
+  $$('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+
+  $$('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+
+  document.documentElement.lang = state.lang;
+  document.title = state.lang === 'sw'
+    ? 'SparkleHome — Vifurushi vya Usafishaji Nyumbani'
+    : 'SparkleHome — House Cleaning Packages Built Your Way';
+
+  updateLangButtons();
+}
+
+function updateLangButtons() {
+  $$('.lang-btn').forEach(btn => {
+    const active = btn.dataset.lang === state.lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active);
+  });
+}
+
+function setLanguage(lang) {
+  state.lang = lang;
+  try { localStorage.setItem('sparklehome-lang', lang); } catch (e) {}
+  applyTranslations();
+  render();
+}
+
+/* ============================================================
+   CALCULATION ENGINE
+   ============================================================ */
+function calc() {
+  let areaEq, roomsEq, base;
+
+  if (state.mode === 'rooms') {
+    roomsEq  = state.rooms;
+    areaEq   = state.rooms * PRICING.sqmPerRoom;
+    base     = PRICING.baseFee + state.rooms * PRICING.perRoom;
+  } else {
+    areaEq   = state.sqm;
+    roomsEq  = Math.max(1, Math.round(state.sqm / PRICING.sqmPerRoom));
+    base     = PRICING.baseFee + state.sqm * PRICING.perSqm;
+  }
+
+  const toolsCost     = state.tools     * PRICING.toolKit;
+  const detergentCost = state.detergent * PRICING.detergent;
+  const freshenerCost = state.freshener * PRICING.freshener;
+  const workerCost    = (state.workers - 1) * PRICING.extraWorker;
+
+  const total = base + toolsCost + detergentCost + freshenerCost + workerCost;
+
+  const baseMinutes = areaEq * PRICING.minsPerSqm + 20;
+  const efficiency  = 1 + (state.workers - 1) * 0.85;
+  const minutes     = Math.max(45, baseMinutes / efficiency);
+
+  return {
+    areaEq, roomsEq, base, toolsCost, detergentCost,
+    freshenerCost, workerCost, total, minutes
+  };
+}
+
+/* ============================================================
+   RENDER (dynamic values + language-aware labels)
+   ============================================================ */
+function render() {
+  const r = calc();
+
+  $$('#roomChips .chip').forEach(chip => {
+    chip.classList.toggle('active', Number(chip.dataset.rooms) === state.rooms);
+  });
+
+  const slider = $('#sqm');
+  slider.value = state.sqm;
+  $('#sqmVal').textContent = state.sqm;
+  const pct = ((state.sqm - slider.min) / (slider.max - slider.min)) * 100;
+  slider.style.background =
+    `linear-gradient(90deg, var(--brand) 0%, var(--brand) ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`;
+
+  ['tools', 'detergent', 'freshener', 'workers'].forEach(key => {
+    $('#val-' + key).textContent = state[key];
+    const [min, max] = LIMITS[key];
+    const dec = $(`.counter button[data-act="dec"][data-key="${key}"]`);
+    const inc = $(`.counter button[data-act="inc"][data-key="${key}"]`);
+    if (dec) dec.disabled = state[key] <= min;
+    if (inc) inc.disabled = state[key] >= max;
+  });
+
+  const sizeLabel = state.mode === 'area' ? `${state.sqm} m²` : formatRooms(state.rooms);
+
+  $('#lineBaseLabel').textContent = t('builder.summary.base').replace(/\{size\}/g, sizeLabel);
+  $('#lineBase').textContent      = money(r.base);
+
+  $('#lineToolsLabel').textContent = t('builder.summary.tools').replace(/\{n\}/g, state.tools);
+  $('#lineTools').textContent      = money(r.toolsCost);
+
+  $('#lineDetLabel').textContent   = t('builder.summary.det').replace(/\{n\}/g, state.detergent);
+  $('#lineDet').textContent        = money(r.detergentCost);
+
+  $('#lineFreshLabel').textContent = t('builder.summary.fresh').replace(/\{n\}/g, state.freshener);
+  $('#lineFresh').textContent      = money(r.freshenerCost);
+
+  const extraWorkers = state.workers - 1;
+  $('#lineWorkerLabel').textContent = extraWorkers > 0
+    ? t('builder.summary.worker').replace(/\{n\}/g, extraWorkers)
+    : t('builder.summary.worker.zero');
+  $('#lineWorker').textContent = money(r.workerCost);
+
+  $('#sumTotal').textContent  = money(r.total);
+  $('#sumTotal2').textContent = money(r.total);
+
+  $('#metaArea').textContent  = `≈ ${Math.round(r.areaEq)} m²`;
+  $('#metaTime').textContent  = `≈ ${fmtDuration(r.minutes)}`;
+  $('#metaTime2').textContent = `≈ ${fmtDuration(r.minutes)}`;
+  $('#metaTeam').textContent  = formatTeam(state.workers);
+  $('#metaTeam2').textContent = formatTeam(state.workers);
+
+  $('#previewText').textContent =
+    `${sizeLabel} · ${formatTools(state.tools)} · ` +
+    `${formatDet(state.detergent)} · ${formatFresh(state.freshener)} · ` +
+    `${formatTeam(state.workers)} — ${money(r.total)}`;
+}
+
+/* ============================================================
+   MODE SWITCH
+   ============================================================ */
+function setMode(mode) {
+  state.mode = mode;
+  $$('.seg').forEach(btn => {
+    const active = btn.dataset.mode === mode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active);
+  });
+  $('#panel-rooms').classList.toggle('hidden', mode !== 'rooms');
+  $('#panel-area').classList.toggle('hidden', mode !== 'area');
+  render();
+}
+
+$$('.seg').forEach(btn => {
+  btn.addEventListener('click', () => setMode(btn.dataset.mode));
+});
+
+/* ============================================================
+   ROOM CHIPS
+   ============================================================ */
+$('#roomChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  state.rooms = Number(chip.dataset.rooms);
+  render();
+});
+
+/* ============================================================
+   AREA SLIDER
+   ============================================================ */
+$('#sqm').addEventListener('input', e => {
+  state.sqm = Number(e.target.value);
+  render();
+});
+
+/* ============================================================
+   STEPPERS (+ / −)
+   ============================================================ */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.counter button[data-act]');
+  if (!btn) return;
+
+  const key = btn.dataset.key;
+  const [min, max] = LIMITS[key];
+  const delta = btn.dataset.act === 'inc' ? 1 : -1;
+
+  state[key] = Math.min(max, Math.max(min, state[key] + delta));
+  render();
+});
+
+/* ============================================================
+   "CUSTOMISE" BUTTONS ON PACKAGE CARDS
+   ============================================================ */
+$$('[data-choose-rooms]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const rooms = Number(btn.dataset.chooseRooms);
+    state.rooms = rooms;
+
+    const presets = {
+      1: { tools: 1, detergent: 2, freshener: 1, workers: 1 },
+      2: { tools: 2, detergent: 2, freshener: 1, workers: 1 },
+      3: { tools: 2, detergent: 3, freshener: 2, workers: 2 },
+      4: { tools: 3, detergent: 4, freshener: 2, workers: 2 },
+      5: { tools: 4, detergent: 5, freshener: 3, workers: 3 }
+    };
+    Object.assign(state, presets[rooms] || {});
+
+    setMode('rooms');
+    $('#builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+/* ============================================================
+   "BOOK THIS PACKAGE"
+   ============================================================ */
+$('#bookPlan').addEventListener('click', () => {
+  $('#book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => $('#name').focus({ preventScroll: true }), 700);
+});
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+const burger = $('#burger');
+const nav = $('#nav');
+
+burger.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? t('nav.aria') : t('nav.aria'));
+});
+
+nav.addEventListener('click', e => {
+  if (e.target.tagName === 'A') {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* ============================================================
+   LANGUAGE SWITCH
+   ============================================================ */
+$$('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+});
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+$$('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============================================================
+   BOOKING FORM
+   ============================================================ */
+const form = $('#bookingForm');
+const formMsg = $('#formMsg');
+const dateInput = $('#date');
+
+const today = new Date().toISOString().split('T')[0];
+dateInput.min = today;
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  const r = calc();
+  const name = $('#name').value.trim().split(' ')[0] || (state.lang === 'sw' ? 'mteja' : 'there');
+
+  const msg = t('form.success')
+    .replace(/\{name\}/g, escapeHtml(name))
+    .replace(/\{total\}/g, money(r.total))
+    .replace(/\{duration\}/g, fmtDuration(r.minutes))
+    .replace(/\{team\}/g, formatTeam(state.workers));
+
+  formMsg.innerHTML = msg;
+  formMsg.classList.add('show');
+  form.reset();
+  formMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+$('#year').textContent = new Date().getFullYear();
+initHeroSlideshow();
+applyTranslations();
+render();
+</script>
+</body>
+</html>
